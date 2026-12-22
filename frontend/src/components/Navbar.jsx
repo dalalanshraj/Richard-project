@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Menu, X, Search, Mail, Phone, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import api from "../api/axios";
-// import LOGO from "../assets/Logo/LOGO.png";
+import LOGO from "../assets/Logo/LOGO.png";
 import { useLocation } from "react-router-dom";
 
 const NavLink = ({ text, href, children }) => {
@@ -396,11 +396,11 @@ const Navbar = () => {
   
   "
 >
-  {/* <img
+  <img
     src={LOGO}
     alt="logo"
     className="h-22 object-contain "
-  /> */}
+  />
 
   <button
     onClick={() => setMenuOpen(false)}
