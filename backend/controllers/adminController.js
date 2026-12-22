@@ -9,40 +9,68 @@ import sendEmail from "../utils/sendEmail.js";
 
 dotenv.config();
 
-export const adminLogin = async (req, res) => {
-   console.log(req.body);
-  const { email, password } = req.body;
-  
 
-  const admin = await User.findOne({ email });
-  if (!admin || (admin.role !== "admin" && admin.role !== "superadmin")) {
-    return res.status(403).json({
-      message: "Not an admin",
+export const adminLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    console.log("========== ADMIN LOGIN ==========");
+    console.log("LOGIN REQUEST RECEIVED");
+    console.log("EMAIL:", email);
+
+    const admin = await User.findOne({
+      email: email?.trim().toLowerCase(),
+    });
+
+    console.log("ADMIN FOUND:", !!admin);
+    console.log("ADMIN ROLE:", admin?.role);
+
+    if (
+      !admin ||
+      (admin.role !== "admin" && admin.role !== "superadmin")
+    ) {
+      return res.status(403).json({
+        message: "Not an admin",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(password, admin.password);
+
+    if (!isMatch) {
+      return res.status(400).json({
+        message: "Invalid credentials",
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        id: admin._id,
+        role: admin.role,
+        email: admin.email,
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+
+    console.log("ADMIN LOGIN SUCCESS");
+
+    return res.json({
+      token,
+      id: admin._id,
+      name: admin.name,
+      email: admin.email,
+      role: admin.role,
+    });
+
+  } catch (err) {
+    console.error("ADMIN LOGIN ERROR:", err);
+
+    return res.status(500).json({
+      message: "Login server error",
     });
   }
-  const isMatch = await bcrypt.compare(password, admin.password);
-  if (!isMatch) {
-    return res.status(400).json({ message: "Invalid credentials" });
-  }
-
-  const token = jwt.sign(
-    {
-      id: admin._id,
-      role: admin.role,
-      email: admin.email,
-    },
-    process.env.JWT_SECRET,
-    { expiresIn: "1d" },
-  );
-
-  res.json({
-    token,
-    id: admin._id,
-    name: admin.name,
-    email: admin.email,
-    role: admin.role,
-  });
 };
+
 export const getAllUsers = async (req, res) => {
   const users = await User.find().select("-password");
   res.json(users);
