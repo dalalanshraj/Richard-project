@@ -66,7 +66,7 @@ const handleSubmit = async (e) => {
 
     // 2. Send email separately to both AOL addresses
     const recipients = [
-      "vanshweb73@gmail.com",
+      "richardh5046@yahoo.com",
        "contact@harmonyvacationproperties.com",
     ];
 
