@@ -7,7 +7,7 @@ import FeatureSection from "../components/FeatureSection";
 import CategorySection from "../components/CategorySection";
 import TestimonialCarousel from "../components/Testimonial";
 import FeaturedProperties from "../components/FeaturedProperties";
-
+import { Search } from "lucide-react";
 import CommunityImg from "/public/img2.png";
 import LuxuryCoastalImg from "/public/img3.png";
 
@@ -59,100 +59,131 @@ const Hero = () => {
 
   return (
     <>
-      <section className="relative min-h-[100vh] md:h-[90vh] w-full flex items-center justify-center">
-        {/* Video */}
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          src="/heroVideo.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
+    
+<section className="relative min-h-[100vh] md:h-[90vh] w-full flex items-center justify-center overflow-hidden">
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/40" />
+  {/* Background Video */}
+  <video
+    className="absolute inset-0 w-full h-full object-cover"
+    src="/heroVideo.mp4"
+    autoPlay
+    muted
+    loop
+    playsInline
+  />
 
-        {/* Content */}
-        <div className="relative z-10 w-full max-w-6xl px-4 text-center text-white">
-          <h1 className="text-4xl md:text-6xl font-serif font-semibold md:mb-8 mt-29">
-            START YOUR VACATION NOW
-          </h1>
+  {/* Dark Gradient Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/35 to-black/65" />
 
-          <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-4 md:p-5 grid grid-cols-1 md:grid-cols-4 gap-3">
-            {/* Arrival */}
-            <div className="flex items-center border rounded-xl px-4 py-3 hover:border-[#3c8a8c] transition bg-white">
-              <Calendar className="w-5 h-5 text-[#3c8a8c] mr-3" />
+  {/* Hero Content */}
+  <div className="relative z-10 w-full max-w-6xl px-4 sm:px-6 text-center text-white pt-24 md:pt26">
 
-              <DatePicker
-                selected={checkIn}
-                onChange={(date) => {
-                  setCheckIn(date);
+    {/* Small Label */}
+    <p className="text-sm md:text-base uppercase tracking-[0.35em] font-medium text-white/90 mb-5">
+      Your Gulf Coast Getaway Starts Here
+    </p>
 
-                  if (checkOut && date >= checkOut) {
-                    setCheckOut(null);
-                  }
-                }}
-                minDate={new Date()}
-                placeholderText="Arrival"
-                dateFormat="MMM dd, yyyy"
-                monthsShown={isMobile ? 1 : 2}
-                showPopperArrow={false}
-                onKeyDown={(e) => e.preventDefault()}
-                onPaste={(e) => e.preventDefault()}
-                className="w-full outline-none bg-transparent text-black"
-              />
-            </div>
+    {/* Main Heading */}
+    <h1 className="text-4xl sm:text-5xl md:text-7xl font-serif font-semibold leading-tight mb-5">
+      Find Your Perfect
+      <span className="block text-[#e4c27a] italic">
+        Vacation Escape
+      </span>
+    </h1>
 
-            {/* Departure */}
-            <div className="flex items-center border rounded-xl px-4 py-3 hover:border-[#3c8a8c] transition bg-white">
-              <Calendar className="w-5 h-5 text-[#3c8a8c] mr-3" />
+    {/* Subtitle */}
+    <p className="max-w-2xl mx-auto text-base md:text-xl text-white/90 leading-relaxed mb-10">
+      Discover beautiful vacation rentals, unwind in comfort, and create
+      unforgettable memories along the Gulf Coast.
+    </p>
 
-              <DatePicker
-                selected={checkOut}
-                onChange={(date) => setCheckOut(date)}
-                minDate={
-                  checkIn ? new Date(checkIn.getTime() + 86400000) : new Date()
-                }
-                disabled={!checkIn}
-                placeholderText="Departure"
-                dateFormat="MMM dd, yyyy"
-                monthsShown={isMobile ? 1 : 2}
-                showPopperArrow={false}
-                onKeyDown={(e) => e.preventDefault()}
-                onPaste={(e) => e.preventDefault()}
-                className="w-full outline-none bg-transparent text-black"
-              />
-            </div>
+    {/* Search Panel */}
+    <div className="max-w-5xl mx-auto bg-white/95 backdrop-blur-xl rounded-2xl md:rounded-3xl shadow-2xl p-4 md:p-5">
 
-            {/* Bedrooms */}
-            <div className="flex items-center border rounded-xl px-4 py-3 bg-white">
-              <Home className="w-5 h-5 text-[#3c8a8c] mr-3" />
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
 
-              <select
-                value={bedrooms}
-                onChange={(e) => setBedrooms(e.target.value)}
-                className="w-full bg-transparent outline-none text-black"
-              >
-                <option value="">Bedrooms</option>
-                <option value="1">1 Bedroom</option>
-                <option value="2">2 Bedrooms</option>
-                <option value="3">3 Bedrooms</option>
-                <option value="4">4 Bedrooms</option>
-                <option value="5">5+ Bedrooms</option>
-              </select>
-            </div>
+        {/* Arrival */}
+        <div className="flex items-center border border-gray-200 rounded-xl px-4 py-4 hover:border-[#3c8a8c] transition bg-white text-left">
+          <Calendar className="w-5 h-5 text-[#3c8a8c] mr-3 shrink-0" />
 
-            {/* Search */}
-            <button
-              onClick={handleSearch}
-              className="bg-[#3c8a8c] text-white font-semibold py-3 px-6 rounded-xl hover:bg-[#2f7071] transition"
-            >
-              SEARCH RENTALS
-            </button>
-          </div>
+          <DatePicker
+            selected={checkIn}
+            onChange={(date) => {
+              setCheckIn(date);
+
+              if (checkOut && date >= checkOut) {
+                setCheckOut(null);
+              }
+            }}
+            minDate={new Date()}
+            placeholderText="Arrival Date"
+            dateFormat="MMM dd, yyyy"
+            monthsShown={isMobile ? 1 : 2}
+            showPopperArrow={false}
+            onKeyDown={(e) => e.preventDefault()}
+            onPaste={(e) => e.preventDefault()}
+            className="w-full outline-none bg-transparent text-gray-800 text-sm"
+          />
         </div>
-      </section>
+
+        {/* Departure */}
+        <div className="flex items-center border border-gray-200 rounded-xl px-4 py-4 hover:border-[#3c8a8c] transition bg-white text-left">
+          <Calendar className="w-5 h-5 text-[#3c8a8c] mr-3 shrink-0" />
+
+          <DatePicker
+            selected={checkOut}
+            onChange={(date) => setCheckOut(date)}
+            minDate={
+              checkIn ? new Date(checkIn.getTime() + 86400000) : new Date()
+            }
+            disabled={!checkIn}
+            placeholderText="Departure Date"
+            dateFormat="MMM dd, yyyy"
+            monthsShown={isMobile ? 1 : 2}
+            showPopperArrow={false}
+            onKeyDown={(e) => e.preventDefault()}
+            onPaste={(e) => e.preventDefault()}
+            className="w-full outline-none bg-transparent text-gray-800 text-sm"
+          />
+        </div>
+
+        {/* Bedrooms */}
+        <div className="flex items-center border border-gray-200 rounded-xl px-4 py-4 hover:border-[#3c8a8c] transition bg-white">
+          <Home className="w-5 h-5 text-[#3c8a8c] mr-3 shrink-0" />
+
+          <select
+            value={bedrooms}
+            onChange={(e) => setBedrooms(e.target.value)}
+            className="w-full bg-transparent outline-none text-gray-800 text-sm"
+          >
+            <option value="">Bedrooms</option>
+            <option value="1">1 Bedroom</option>
+            <option value="2">2 Bedrooms</option>
+            <option value="3">3 Bedrooms</option>
+            <option value="4">4 Bedrooms</option>
+            <option value="5">5+ Bedrooms</option>
+          </select>
+        </div>
+
+        {/* Search Button */}
+        <button
+          onClick={handleSearch}
+          className="bg-[#3c8a8c] text-white font-semibold tracking-wide rounded-xl py-4 px-6 hover:bg-[#2f7071] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+        >
+          <Search className="w-5 h-5" />
+          FIND YOUR STAY
+        </button>
+
+      </div>
+
+      <p className="text-xs text-gray-500 mt-4">
+        Explore comfortable stays and make your next getaway memorable.
+      </p>
+
+    </div>
+  </div>
+</section>
+
       <FeatureSection />
 
       <section className="w-full flex justify-center py-12 md:py-24 px-4 sm:px-6 lg:px-8 ">

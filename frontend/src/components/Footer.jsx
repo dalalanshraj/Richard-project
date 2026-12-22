@@ -13,10 +13,10 @@ const Footer = () => {
           
           {/* Left Column (Address & Phone) */}
           <div className="flex-1 max-w-sm">
-            <h3 className="text-xl md:text-2xl font-serif tracking-wide mb-4">OUR ADDRESS</h3>
-            <p className="text-gray-600 mb-6">
+            {/* <h3 className="text-xl md:text-2xl font-serif tracking-wide mb-4">OUR ADDRESS</h3> */}
+            {/* <p className="text-gray-600 mb-6">
              5115 Gulf Dr, Panama City, FL, United States, Florida
-            </p>
+            </p> */}
             <h3 className="text-xl md:text-2xl font-serif tracking-wide mb-4">GIVE US A CALL</h3>
             <span className="text-gray-800 text-lg font-bold">+1 502-643-4960</span>
           </div>

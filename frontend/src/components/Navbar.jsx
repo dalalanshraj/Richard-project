@@ -115,7 +115,7 @@ const Navbar = () => {
 
     fetchProperties();
   }, []);
-  const communities = [
+  const RENTALS = [
     {
       name: "Seychelles Properties",
       slug: "seychelles-properties",
@@ -166,7 +166,7 @@ const Navbar = () => {
       <div className="max-w-[1600px] mx-auto flex items-center justify-between px-8 lg:px-12 h-[110px] relative">
         {/* Desktop Left Menu */}
         <ul className="hidden md:flex items-center space-x-10 text-md  uppercase">
-        <NavLink text="COMMUNITIES">
+        <NavLink text="RENTALS">
   {properties.map((item) => (
     <Link
       key={item._id}
@@ -221,45 +221,26 @@ const Navbar = () => {
 
         {/* Center Logo (Desktop) */}
         {/* Center Logo (Desktop) */}
-        <div
-          className="
-    hidden md:block
-    absolute
-    left-[51%]
-    top-0
-    -translate-x-1/2
-    z-50
-  "
-        >
-          <Link to="/">
-            <div className="relative w-[220px] h-[220px]">
-              <div
-                className="
-          w-[180px]
-          h-[180px]
-          bg-white
-          rounded-full
-          shadow-[0_10px_0px_rgba(0,0,0,0.12)]
-          flex
-          items-center
-          justify-center
-          border-4
-          border-white
-        "
-              >
-                <img
-                  src="/Logo/LOGO.png"
-                  alt="logo"
-                  className="
-            w-[150px]
-            h-[150px]
-            object-contain
-          "
-                />
-              </div>
-            </div>
-          </Link>
-        </div>
+     {/* Center Logo - Desktop */}
+<div className="hidden md:block absolute left-1/2 top-0 -translate-x-1/2 z-50">
+  <Link to="/" className="block">
+    <div className="
+      w-[190px]
+      h-[190px]
+      bg-white
+      rounded-full
+      shadow-[0_8px_20px_rgba(0,0,0,0.10)]
+      border-4 border-white
+      flex items-center justify-center
+    ">
+     <img
+  src="/Logo/LOGO.png"
+  alt="Harmony Vacation Properties"
+  className="w-full h-full object-contain p-2"
+/>
+    </div>
+  </Link>
+</div>
 
         {/* Desktop Right Menu */}
         <ul className="hidden md:flex items-center space-x-9 text-md">
@@ -424,7 +405,7 @@ const Navbar = () => {
             <li className="border-b border-gray-200">
               <button
                 onClick={() =>
-                  setOpenMenu(openMenu === "communities" ? null : "communities")
+                  setOpenMenu(openMenu === "RENTALS" ? null : "RENTALS")
                 }
                 className="
       w-full
@@ -436,13 +417,13 @@ const Navbar = () => {
       font-medium
     "
               >
-                COMMUNITIES
+                RENTALS
                 <ChevronRight
                   className={`
         w-5 h-5
         transition-all
         duration-300
-        ${openMenu === "communities" ? "rotate-90" : ""}
+        ${openMenu === "RENTALS" ? "rotate-90" : ""}
       `}
                 />
               </button>
@@ -453,7 +434,7 @@ const Navbar = () => {
     uppercase
     transition-all
     duration-300
-    ${openMenu === "communities"
+    ${openMenu === "RENTALS"
       ? "max-h-[600px] overflow-y-auto"
       : "max-h-0"}
   `}

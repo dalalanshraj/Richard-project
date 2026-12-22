@@ -8,56 +8,52 @@ import heroImage from "../assets/Shores-img/img4.jpeg"
 const ActivitiesPage = () => {
   const [selectedActivity, setSelectedActivity] = useState(null);
 
-  const activities = [
-    {
-      id: 1,
-      title: "Rick Seltzer Park",
-      imageSrc: "/activities/golf.webp",
-      description:
-        " Rick Seltzer Park provides some precious free and public access to the Panama City Beach oceanfront. This is a great lifeguarded swimming beach backed by handsome dunes and if you’re timing’s right surprisingly uncrowded. It offers the perfect sunset vantage, and it’s close to a number of restaurants that make combining sand and sun worship with some PCB dining out a (sea) breeze.",
-    },
 
-    {
-      id: 2,
-      title: "St. Andrews State Park",
-      imageSrc: "activities/boat-tour.webp",
-      description:
-        "The park has such amenities as two-and-a-half miles of beaches, bicycling, birding, boat tours, boating, canoeing, two fishing piers, hiking, kayaking, picnicking areas, scuba diving, snorkeling, swimming, wildlife viewing and full camping facilities. During the summer, camping reservations are recommended for best availability. It also has a visitor center, an interpretive exhibit and concessions.",
-    },
+const activities = [
+  {
+    id: 1,
+    title: "Elizabethtown Nature Park",
+    imageSrc: "/activities/elizabethtown-nature-park.png",
+    description:
+      "Enjoy the natural beauty of Elizabethtown Nature Park, a 104-acre outdoor destination featuring scenic walking trails, open green spaces, and beautiful memorials. It's a peaceful place to walk, explore, and spend time surrounded by nature.",
+  },
+  {
+    id: 2,
+    title: "Freeman Lake Park",
+    imageSrc: "/activities/freeman-lake.png",
+    description:
+      "Freeman Lake Park is a wonderful destination for outdoor recreation and family time. Enjoy scenic walking trails, fishing, kayaking, paddle boats, picnicking, and beautiful lakeside views.",
+  },
+  {
+    id: 3,
+    title: "Hardin County History Museum",
+    imageSrc: "/activities/hardin-history-museum.png",
+    description:
+      "Discover the rich history of Hardin County through fascinating exhibits, historical artifacts, and stories from the region's past. A great stop for visitors interested in local culture and heritage.",
+  },
+  {
+    id: 4,
+    title: "Brown-Pusey House",
+    imageSrc: "/activities/brown-pusey-house.png",
+    description:
+      "Step into Elizabethtown's history at the historic Brown-Pusey House, an 1825 Georgian mansion featuring historical exhibits, original furnishings, a genealogy library, and beautiful gardens.",
+  },
+  {
+    id: 5,
+    title: "Swope's Cars of Yesteryear Museum",
+    imageSrc: "/activities/swopes-car-museum.png",
+    description:
+      "Explore a fascinating collection of vintage and antique automobiles at Swope's Cars of Yesteryear Museum. Discover classic vehicles from different eras and enjoy a memorable experience for automobile enthusiasts.",
+  },
+  {
+    id: 6,
+    title: "Malibu Jack's",
+    imageSrc: "/activities/malibu-jacks.png",
+    description:
+      "Make family memories at Malibu Jack's, an indoor entertainment destination featuring exciting attractions such as go-karts, miniature golf, laser tag, arcade games, and more.",
+  },
+];
 
-    {
-      id: 3,
-      title: " Camp Helen State Park",
-      imageSrc: "activities/shopping.webp",
-      description:
-        "Camp Helen State Park is a Florida State Park and historic site located west of Panama City Beach, in northwestern Florida. The park is south of U.S. 98, and bounded by the Gulf of Mexico and Lake Powell. The park was added to the National Register of Historic Places on May 24, 2012",
-    },
-
-    {
-      id: 4,
-      title: "Frank Brown Park",
-      imageSrc:  "activities/hookd.webp",
-      description:
-        "Frank Brown Park is a 200-acre outdoor recreation facility in Panama City Beach, Florida. The park hosts various sporting events throughout the year and has facilities available for public use. The largest park in Panama City Beach is Frank Brown Park, just over 100 acres and located on Panama City Beach Parkway between State Road 79 and Pier Park",
-    },
-
-    {
-      id: 5,
-      title: "Pier Park",
-      imageSrc: "activities/lizas-kitchen.webp",
-      description:
-        " Pier Park is Panama City Beach’s premier shopping and entertainment destination. Serving the Panama City Beach and 30A community, this outdoor complex boasts 124 stores, ranging from clothing for the whole family to home goods, shoes, and jewelry. Pier Park also offers many exciting dining options. No matter what you’re in the mood for, Pier Park has the variety that puts the all in the mall. Choose your adventures at a variety of entertainment venues from the Grand IMAX movie theater, to laser tag and live music, Pier Park is your destination for fun, food, and fantastic shopping all near one of the country’s most beautiful beaches.",
-    },
-
-    {
-      id: 6,
-      title: "Panama City Beach",
-      imageSrc: "/activities/skydive.webp",
-      description: " This 27-mile long beach offers a wide variety of activities to enjoy such as swimming, snorkeling, dolphin-spotting parasailing and jet skiing.",
-    },
-
-    
-  ];
 
   return (
     <>
@@ -73,7 +69,7 @@ const ActivitiesPage = () => {
                 backgroundImage: `url(${heroImage})`,
               }}
             >
-              <div className="absolute inset-0 bg-black/20" />
+              <div className="absolute inset-0 bg-black/40" />
       
               <div
                 className="
@@ -127,65 +123,7 @@ const ActivitiesPage = () => {
             Explore the best experiences, attractions, restaurants and
             adventures near our communities.
           </p>
-<div className="w-full px-4 md:px-8 py-8">
-  <div
-    className="
-      max-w-7xl mx-auto
-      bg-[#fff]
-      rounded-2xl
-      shadow-xl
-      overflow-hidden
-      transition-all
-      duration-500
-      hover:shadow-2xl
-      hover:-translate-y-1
-    "
-  >
-    <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 p-6 md:p-10">
-      
-      {/* Left Content */}
-      <div className="order-2 lg:order-1 text-center lg:text-left animate-fadeIn">
-        <h2 className="text-4xl md:text-5xl font-serif text-gray-800 tracking-wide mb-6 uppercase">
-          I Love Panama City Beach – The Original FB Group
-        </h2>
-
-        <p className="text-lg leading-relaxed mb-8">
-         Welcome to the I Love Panama City Beach – The Original FB Group. If you want to know more about Panama City Beach click here for more information.
-
-Know More
-        </p>
-
-      <a href="https://www.facebook.com/groups/ilovepcbfl/">  <button
-          className="
-            
-            px-8 py-4
-            bg-[#3c8a8c] text-white rounded hover:bg-teal-700 transition-colors duration-300
-          "
-        >
-          Know More
-        </button></a>
-      </div>
-
-      {/* Right Image */}
-      <div className="order-1 lg:order-2 flex justify-center">
-        <div className="overflow-hidden rounded-2xl">
-          <img
-            src="/activities/grand-theatre.webp"
-            alt="PCB"
-            className="
-              w-full
-              max-w-md
-              object-contain
-              transition-all
-              duration-700
-              hover:scale-110
-            "
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+ 
           <div
             className="
     grid

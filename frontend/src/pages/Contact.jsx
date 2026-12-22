@@ -85,13 +85,13 @@ const sendEmail = async (e) => {
     // 2. Send email to all property recipients
     for (const recipient of emails) {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        "service_2malrhs",
+        "template_26h68c8",
         {
           ...templateParams,
           to_email: recipient,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+       "RDPX2mq9lOXE87khG"
       );
     }
 
@@ -160,21 +160,16 @@ const sendEmail = async (e) => {
                 <div>
                   <h3 className="font-semibold mb-2">Phone</h3>
 
-                  <p>+1 (850) 866 2077</p>
+                  <p>+1 (502) 643 4960</p>
                 </div>
 
                 <div>
                   <h3 className="font-semibold mb-2">Email</h3>
 
-                  <p>condorentalpcb@aol.com</p>
+                  <p> richardh5046@yahoo.com</p>
                 </div>
 
-                <div>
-                  <h3 className="font-semibold mb-2">Address</h3>
-
-                  <p>5115 Gulf Dr, Panama City, FL, United States, Florida</p>
-                </div>
-
+                
                 {/* <div>
                   <h3 className="font-semibold mb-2">Response Time</h3>
 

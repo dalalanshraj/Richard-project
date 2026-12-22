@@ -174,7 +174,7 @@ export default function BookingWidget({ listing }) {
           </div>
 
           {/* SINGLE BUDGET INPUT */}
-          <div className="mb-6">
+          {/* <div className="mb-6">
             <label className="block text-sm font-bold uppercase mb-2">
               Your Budget ($)
             </label>
@@ -199,7 +199,7 @@ export default function BookingWidget({ listing }) {
                 focus:ring-[#3c8a8c]
               "
             />
-          </div>
+          </div> */}
 
           {/* BOOK NOW */}
           <button

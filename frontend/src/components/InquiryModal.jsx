@@ -66,15 +66,15 @@ const handleSubmit = async (e) => {
 
     // 2. Send email separately to both AOL addresses
     const recipients = [
-      "condorentalpcb@aol.com",
-      "bestinpcb@aol.com",
+      "vanshweb73@gmail.com",
+       "contact@harmonyvacationproperties.com",
     ];
 
     const emailResults = await Promise.allSettled(
       recipients.map((recipient) =>
         emailjs.send(
-          "service_8edw3rk",
-          "template_xpkxew4",
+          "service_2malrhs",
+          "template_azxauvt",
           {
             to_email: recipient,
             name: form.name,
@@ -92,7 +92,7 @@ const handleSubmit = async (e) => {
             kids: String(kids),
             budget: payload.budget ?? "Not provided",
           },
-          "Y9sp1xGP3UZlKY70B"
+          "RDPX2mq9lOXE87khG"
         )
       )
     );
