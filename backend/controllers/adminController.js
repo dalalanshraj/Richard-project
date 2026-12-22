@@ -9,7 +9,7 @@ import sendEmail from "../utils/sendEmail.js";
 
 dotenv.config();
 
-
+console.log("🔥 RICHARD ADMIN CONTROLLER LOADED - VERSION 2");
 export const adminLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
