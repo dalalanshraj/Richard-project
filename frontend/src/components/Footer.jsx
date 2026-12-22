@@ -1,7 +1,7 @@
 import React from 'react';
 import { Facebook, Twitter , Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import LOGO from "../assets/Logo/LOGO.png"
+// import LOGO from "../assets/Logo/LOGO.png"
 
 
 const Footer = () => {
@@ -23,11 +23,11 @@ const Footer = () => {
 
           {/* Center Column (Logo & Newsletter) */}
           <div className="flex-1 flex flex-col items-center">
-            <img
+            {/* <img
               src="/Logo/LOGO.png"
               alt="Destin Luxury Beach Rentals Logo"
               className="h-32 mb-6"
-            />
+            /> */}
             {/* <h3 className="text-xl font-serif tracking-wide mb-4">STAY UP TO DATE</h3> */}
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-2">
               {/* <input
