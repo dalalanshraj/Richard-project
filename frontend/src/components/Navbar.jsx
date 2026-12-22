@@ -166,46 +166,25 @@ const Navbar = () => {
       <div className="max-w-[1600px] mx-auto flex items-center justify-between px-8 lg:px-12 h-[110px] relative">
         {/* Desktop Left Menu */}
         <ul className="hidden md:flex items-center space-x-10 text-md  uppercase">
-          <NavLink text="COMMUNITIES">
-            <Link
-              to="/community/Seychelles%20Properties"
-              className="
-      block
-      px-5
-      py-4
-      hover:bg-[#3c8a8c]/5
-      transition
-    "
-            >
-              Seychelles Properties
-            </Link>
-
-            <Link
-              to="/community/Laketown%20Wharf%20Properties"
-              className="
-      block
-      px-5
-      py-4
-      hover:bg-[#3c8a8c]/5
-      transition
-    "
-            >
-              Laketown Wharf Properties
-            </Link>
-
-            <Link
-              to="/community/Shores%20Of%20Panama%20Properties"
-              className="
-      block
-      px-5
-      py-4
-      hover:bg-[#3c8a8c]/5
-      transition
-    "
-            >
-              Shores Of Panama Properties
-            </Link>
-          </NavLink>
+        <NavLink text="COMMUNITIES">
+  {properties.map((item) => (
+    <Link
+      key={item._id}
+      to={`/property/${item._id}`}
+      className="
+        block
+        px-5
+        py-4
+        text-sm
+        hover:bg-[#3c8a8c]/5
+        hover:text-[#3c8a8c]
+        transition
+      "
+    >
+      {item.property?.title}
+    </Link>
+  ))}
+</NavLink>
           <li>
             <Link to={"/Specials"} className="group relative font-medium">
               SPECIALS
@@ -297,7 +276,7 @@ const Navbar = () => {
               CONTACT
             </Link>
           </li>
-          <li className="font-semibold text-md">+1 850 866 2077</li>
+          <li className="font-semibold text-md">+1 502-643-4960</li>
           <li className="cursor-pointer" onClick={() => setShowSearch(true)}>
             <Search className="w-5 h-5" />
           </li>
@@ -468,36 +447,36 @@ const Navbar = () => {
                 />
               </button>
 
-              <div
-                className={`
-      overflow-hidden
-      uppercase
-      transition-all
-      duration-300
-      ${openMenu === "communities" ? "max-h-96" : "max-h-0"}
-    `}
-              >
-                <Link
-                  to="/community/Seychelles%20Properties"
-                  className="block px-8 py-3 border-t border-gray-100"
-                >
-                  Seychelles Properties
-                </Link>
-
-                <Link
-                  to="/community/Laketown%20Wharf%20Properties"
-                  className="block px-8 py-3 border-t border-gray-100"
-                >
-                  Laketown Wharf Properties
-                </Link>
-
-                <Link
-                  to="/community/Shores%20Of%20Panama%20Properties"
-                  className="block px-8 py-3 border-t border-gray-100"
-                >
-                  Shores Of Panama Properties
-                </Link>
-              </div>
+           <div
+  className={`
+    overflow-hidden
+    uppercase
+    transition-all
+    duration-300
+    ${openMenu === "communities"
+      ? "max-h-[600px] overflow-y-auto"
+      : "max-h-0"}
+  `}
+>
+  {properties.map((item) => (
+    <Link
+      key={item._id}
+      to={`/property/${item._id}`}
+      onClick={() => setMenuOpen(false)}
+      className="
+        block
+        px-8
+        py-3
+        border-t
+        border-gray-100
+        text-sm
+        hover:bg-[#3c8a8c]/5
+      "
+    >
+      {item.property?.title}
+    </Link>
+  ))}
+</div>
             </li>
 
             <li className="border-b border-gray-200">
@@ -632,7 +611,7 @@ const Navbar = () => {
         <div className="p-5 border-t mt-6">
           <div className="text-center">
             <div className="font-bold text-lg text-[#3c8a8c]">
-              +1 850 866 2077
+              +1 502-643-4960
             </div>
 
             <div className="text-sm text-gray-500 mt-1">Call us anytime</div>

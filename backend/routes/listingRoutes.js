@@ -106,9 +106,12 @@ router.get("/reviews", getAllReviews);
 router.get("/communities/all", getAllCommunities);
 router.get("/public", async (req, res) => {
   try {
-    const listings = await Listing.find().select("_id property.title");
-    res.json(listings);
+    const listings = await Listing.find({ status: "published" })
+      .select("_id property.title photos");
+
+    res.status(200).json(listings);
   } catch (err) {
+    console.error("PUBLIC LISTINGS ERROR:", err);
     res.status(500).json({ error: err.message });
   }
 });

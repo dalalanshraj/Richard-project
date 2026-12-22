@@ -1,166 +1,118 @@
-import React from "react";
-import { useState , useEffect } from "react";
+
+import React, { useState } from "react";
 import CategoryCard from "./CategoryCard";
 
- 
 const CategorySection = () => {
-  const [selectedAmenity, setSelectedAmenity] =
-  useState(null);
- const amenities = [
-  {
-    id: 1,
-    title: "Community Pool",
-    imageSrc: "/amenitiesImg/CommunityPool.webp",
-    communities: [
-      "Seychelles Properties",
-      "Laketown Wharf Properties",
-    ],
-    description:
-      "Enjoy access to a resort-style community pool where you can relax, soak up the Florida sunshine, and create lasting memories just moments from the beach.",
-  },
+  const [selectedAmenity, setSelectedAmenity] = useState(null);
 
-  {
-    id: 2,
-    title: "Gulf/Ocean Front",
-    imageSrc:"/amenitiesImg/GulfOceanFront.webp",
-    communities: [
-      "Seychelles Properties",
-      "Shores Of Panama Properties",
-    ],
-    description:
-      "Experience breathtaking Gulf and oceanfront views from your vacation rental. Enjoy direct beach access, stunning sunsets, and the soothing sound of waves, creating the perfect setting for a relaxing and unforgettable coastal getaway with family and friends.",
-  },
+  const amenities = [
+    {
+      id: 1,
+      title: "Fully Equipped Kitchen",
+      imageSrc: "/amenitiesImg/Kitchen.png",
+      description:
+        "Enjoy the convenience of a fully equipped kitchen with everything you need to prepare your favorite meals. From modern appliances and cookware to everyday dining essentials, you have the freedom to cook, dine, and enjoy meals just the way you like.",
+    },
 
-  {
-    id: 3,
-    title: "Lake View",
-    imageSrc:"/amenitiesImg/LakeView.webp",
-    communities: [
-      "Laketown Wharf Properties",
-    ],
-    description:
-      " Take in beautiful lake views that provide a peaceful and relaxing atmosphere throughout your stay. Whether enjoying your morning coffee or watching the sunset, the scenic surroundings offer a tranquil escape from everyday life.",
-  },
+    {
+      id: 2,
+      title: "Comfortable Bedrooms",
+      imageSrc: "/amenitiesImg/Bedroom.jpg",
+      description:
+        "Settle into inviting bedrooms designed to make you feel at home. Enjoy comfortable bedding, fresh linens, extra pillows, and thoughtfully arranged spaces that help you unwind and recharge after a day of coastal adventures.",
+    },
 
-  {
-    id: 4,
-    title: "Deck",
-    imageSrc: "/amenitiesImg/Deck.webp",
-    communities: [
-      "Seychelles Properties",
-      "Shores Of Panama Properties",
-    ],
-    description:
-      " Spend quality time on your private deck while enjoying fresh coastal breezes and beautiful surroundings. It's the perfect place to relax, dine outdoors, gather with loved ones, or simply take in the views.",
-  },
+    {
+      id: 3,
+      title: "Private Outdoor Spaces",
+      imageSrc: "/amenitiesImg/Outdoor.png",
+      description:
+        "Step outside and enjoy your own relaxing outdoor space. Whether it's spending time in a private backyard, enjoying fresh air on the patio, or gathering around the outdoor grill, there's room to make every moment memorable.",
+    },
 
-  {
-    id: 5,
-    title: "Restaurants",
-    imageSrc: "/amenitiesImg/Restaurants.webp",
-    communities: [
-      "Laketown Wharf Properties",
-      "Shores Of Panama Properties",
-    ],
-    description:
-      " Enjoy convenient access to a variety of nearby restaurants offering fresh seafood, local specialties, and family-friendly dining. From casual beachfront cafes to upscale dining experiences, there's something to satisfy every taste during your stay.",
-  },
+    {
+      id: 4,
+      title: "Bathroom Essentials",
+      imageSrc: "/amenitiesImg/Bathroom.png",
+      description:
+        "Enjoy the everyday comforts that make getting ready effortless. Our properties provide essential bathroom conveniences, including hairdryers, shampoo, body soap, hot water, and fresh towels for a comfortable stay.",
+    },
 
-  {
-    id: 6,
-    title: "Beachfront Hot Tub / Heated Spa",
-    imageSrc:  "/amenitiesImg/Heatedspa.webp",
-    communities: [
-      "Seychelles Properties",
-      "Shores Of Panama Properties",
-    ],
-    description:
-      " Unwind in the beachfront hot tub and heated spa while taking in stunning coastal views. Relax in warm, soothing waters after a day at the beach and enjoy a true resort-style vacation experience",
-  },
-];
+    {
+      id: 5,
+      title: "Washer & Dryer",
+      imageSrc: "/amenitiesImg/Laundry.png",
+      description:
+        "Keep your clothes fresh throughout your vacation with convenient in-home laundry facilities. Having access to a washing machine and dryer makes longer stays, family trips, and beach days even more convenient.",
+    },
+
+    {
+      id: 6,
+      title: "Convenient Free Parking",
+      imageSrc: "/amenitiesImg/Parking.png",
+      description:
+        "Enjoy the convenience of complimentary parking during your stay. With parking available on the premises, arriving, unloading your luggage, and heading out to explore nearby beaches and attractions is simple and stress-free.",
+    },
+  ];
 
   return (
-  <>
-    <section className="w-full py-16 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-4xl md:text-5xl font-serif text-[#1d2b44] mb-4">
-          RESORT AMENITIES
-        </h2>
+    <>
+      <section className="w-full py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 text-center">
 
-        <p className="max-w-3xl mx-auto text-gray-600 mb-12 text-lg">
-          Enjoy premium amenities designed to make your stay at Seychelles,
-          Laketown Wharf, and Shores Of Panama comfortable, relaxing, and
-          unforgettable.
-        </p>
+          <h2 className="text-4xl md:text-5xl font-serif text-[#1d2b44] mb-4">
+            EVERYTHING YOU NEED FOR A RELAXING STAY
+          </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {amenities.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => setSelectedAmenity(item)}
-              className="cursor-pointer"
-            >
-              <CategoryCard {...item} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+          <p className="max-w-3xl mx-auto text-gray-600 mb-12 text-lg">
+            From thoughtfully equipped kitchens and inviting bedrooms
+            to convenient everyday essentials, enjoy the little comforts
+            that make every getaway feel like home.
+          </p>
 
-    {selectedAmenity && (
-      <div
-        className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4"
-        onClick={() => setSelectedAmenity(null)}
-      >
-        <div
-          className="bg-white max-w-2xl w-full rounded-2xl overflow-hidden"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <img
-            src={selectedAmenity.imageSrc}
-            alt={selectedAmenity.title}
-            className="w-full h-72 object-cover"
-          />
-
-          <div className="p-6">
-            <h3 className="text-3xl font-bold mb-4">
-              {selectedAmenity.title}
-            </h3>
-
-            <p className="text-gray-600 mb-5">
-              {selectedAmenity.description}
-            </p>
-
-            {/* <h4 className="font-semibold mb-2">
-              Available In:
-            </h4>
-
-            <div className="flex flex-wrap gap-2">
-              {selectedAmenity.communities.map(
-                (community) => (
-                  <span
-                    key={community}
-                    className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm"
-                  >
-                    {community}
-                  </span>
-                )
-              )}
-            </div> */}
-
-            {/* <button
-              onClick={() => setSelectedAmenity(null)}
-              className="mt-6 bg-black text-white px-6 py-3 rounded-xl"
-            >
-              Close
-            </button> */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {amenities.map((item) => (
+              <div
+                key={item.id}
+                onClick={() => setSelectedAmenity(item)}
+                className="cursor-pointer"
+              >
+                <CategoryCard {...item} />
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-    )}
-  </>
-);
+      </section>
 
+      {selectedAmenity && (
+        <div
+          className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedAmenity(null)}
+        >
+          <div
+            className="bg-white max-w-2xl w-full rounded-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={selectedAmenity.imageSrc}
+              alt={selectedAmenity.title}
+              className="w-full h-72 object-cover"
+            />
+
+            <div className="p-6">
+              <h3 className="text-3xl font-bold mb-4">
+                {selectedAmenity.title}
+              </h3>
+
+              <p className="text-gray-600 mb-5">
+                {selectedAmenity.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
 };
 
 export default CategorySection;

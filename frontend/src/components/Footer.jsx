@@ -18,7 +18,7 @@ const Footer = () => {
              5115 Gulf Dr, Panama City, FL, United States, Florida
             </p>
             <h3 className="text-xl md:text-2xl font-serif tracking-wide mb-4">GIVE US A CALL</h3>
-            <span className="text-gray-800 text-lg font-bold">+1 850 866 2077</span>
+            <span className="text-gray-800 text-lg font-bold">+1 502-643-4960</span>
           </div>
 
           {/* Center Column (Logo & Newsletter) */}

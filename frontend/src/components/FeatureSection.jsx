@@ -1,58 +1,52 @@
 import React, { useEffect, useState } from "react";
 import FeatureCard from "./FeatureCard";
 import api from "../api/axios";
-import SeychellesImg from "../assets/Seychelles-img/img1.jpg"
-import LaketownImg from "../assets/Laketown-Img/img2.jpg"
-import ShoresImg  from "../assets/Shores-img/img1.jpg"
+
 export default function FeatureSection() {
-  const [communities, setCommunities] = useState([]);
+  const [properties, setProperties] = useState([]);
 
   useEffect(() => {
-    fetchCommunities();
+    const fetchProperties = async () => {
+      try {
+        const res = await api.get("/listings/public");
+
+        console.log("PROPERTY DATA:", res.data);
+
+        setProperties(res.data || []);
+      } catch (err) {
+        console.error("FETCH PROPERTIES ERROR:", err);
+      }
+    };
+
+    fetchProperties();
   }, []);
 
-  const fetchCommunities = async () => {
-    try {
-      const res = await api.get(
-        "/listings/communities/all"
-      );
+  const getPhotoUrl = (photos) => {
+    if (!photos?.length) return "";
 
-      setCommunities(res.data || []);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+    const sortedPhotos = [...photos].sort(
+      (a, b) => (a.order ?? 0) - (b.order ?? 0)
+    );
 
-  const communityImages = {
-  "Seychelles Properties": SeychellesImg,
+    const photoPath = sortedPhotos[0]?.url;
 
-    "Laketown Wharf Properties":LaketownImg,
+    if (!photoPath) return "";
 
-    "Shores Of Panama Properties":ShoresImg,
+    return new URL(photoPath, api.defaults.baseURL).href;
   };
 
   return (
     <section className="w-full">
-      <div className="grid grid-cols-1 md:grid-cols-3">
-
-        {communities.map(
-          (community) => (
-            <FeatureCard
-              key={community}
-              title={community}
-              subtitle="RENTALS"
-              imageSrc={
-                communityImages[
-                  community
-                ]
-              }
-              link={`/community/${encodeURIComponent(
-                community
-              )}`}
-            />
-          )
-        )}
-
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        {properties.map((item) => (
+          <FeatureCard
+            key={item._id}
+            title={item.property?.title || "Property"}
+            subtitle="RENTALS"
+            imageSrc={getPhotoUrl(item.photos)}
+            link={`/property/${item._id}`}
+          />
+        ))}
       </div>
     </section>
   );
