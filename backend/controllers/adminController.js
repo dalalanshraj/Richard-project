@@ -18,9 +18,16 @@ export const adminLogin = async (req, res) => {
     console.log("LOGIN REQUEST RECEIVED");
     console.log("EMAIL:", email);
 
-    const admin = await User.findOne({
-      email: email?.trim().toLowerCase(),
-    });
+    console.log("LOGIN EMAIL:", JSON.stringify(email));
+console.log("CONNECTED DATABASE:", User.db.name);
+console.log("USER COLLECTION:", User.collection.name);
+
+const admin = await User.findOne({
+  email: email?.trim().toLowerCase(),
+});
+
+console.log("ADMIN FOUND:", !!admin);
+console.log("ADMIN ROLE:", admin?.role);
 
     console.log("ADMIN FOUND:", !!admin);
     console.log("ADMIN ROLE:", admin?.role);
