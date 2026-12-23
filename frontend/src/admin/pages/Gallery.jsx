@@ -260,148 +260,106 @@ function SortableImage({
           CARD FOOTER
       ======================================================= */}
 
-      <div className="p-3 sm:p-4">
+     
+<div className="p-3 sm:p-4">
+  <div className="flex items-center justify-between gap-3">
 
-        <div className="flex items-center justify-between gap-3">
+    {/* PUBLISH TOGGLE */}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isPublished}
+      onPointerDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        toggle(img._id);
+      }}
+      className="group flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+    >
+      <span
+        className={`
+          relative inline-flex h-6 w-11 shrink-0 items-center
+          rounded-full p-0.5
+          transition-all duration-300 ease-in-out
+          ${isPublished
+            ? "bg-emerald-500 shadow-sm shadow-emerald-200"
+            : "bg-slate-300 group-hover:bg-slate-400"
+          }
+        `}
+      >
+        <span
+          className={`
+            h-5 w-5 rounded-full bg-white
+            shadow-md ring-1 ring-black/5
+            transition-transform duration-300 ease-in-out
+            ${isPublished ? "translate-x-5" : "translate-x-0"}
+          `}
+        />
+      </span>
 
-          {/* TOGGLE */}
-
-          <button
-            type="button"
-            onPointerDown={(e) => {
-              e.stopPropagation();
-            }}
-            onTouchStart={(e) => {
-              e.stopPropagation();
-            }}
-            onClick={(e) => {
-              e.stopPropagation();
-              toggle(img._id);
-            }}
-            className="
-              flex
-              items-center
-              gap-2
-              text-xs
-              sm:text-sm
-              font-semibold
-              text-slate-700
-              hover:text-blue-600
-              transition
-              touch-auto
-            "
-          >
-            <span
-              className={`
-                relative
-                w-10
-                h-5
-                sm:w-11
-                sm:h-6
-                rounded-full
-                transition
-                ${
-                  isPublished
-                    ? "bg-emerald-500"
-                    : "bg-slate-300"
-                }
-              `}
-            >
-              <span
-                className={`
-                  absolute
-                  top-0.5
-                  w-4
-                  h-4
-                  rounded-full
-                  bg-white
-                  shadow
-                  transition-transform
-                  ${
-                    isPublished
-                      ? "translate-x-[20px] sm:translate-x-[22px]"
-                      : "translate-x-0.5"
-                  }
-                `}
-              />
-            </span>
-
-            <span className="hidden sm:inline">
-              {isPublished
-                ? "Published"
-                : "Hidden"}
-            </span>
-          </button>
-
-
-          {/* DELETE */}
-
-          <button
-            type="button"
-            onPointerDown={(e) => {
-              e.stopPropagation();
-            }}
-            onTouchStart={(e) => {
-              e.stopPropagation();
-            }}
-            onClick={(e) => {
-              e.stopPropagation();
-              remove(img._id);
-            }}
-            className="
-              w-9
-              h-9
-              sm:w-10
-              sm:h-10
-              shrink-0
-              rounded-xl
-              bg-red-50
-              text-red-500
-              flex
-              items-center
-              justify-center
-              hover:bg-red-500
-              hover:text-white
-              active:scale-95
-              transition
-              touch-auto
-            "
-            title="Delete image"
-          >
-            <FaTrash size={13} />
-          </button>
-
-        </div>
-
-
-        {/* DRAG HELP */}
-
-        <div
-          className="
-            mt-3
-            pt-3
-            border-t
-            border-slate-100
-            flex
-            items-center
-            gap-2
-            text-[10px]
-            sm:text-xs
-            text-slate-400
-          "
+      <span className="flex flex-col items-start gap-0.5">
+        <span
+          className={`text-xs sm:text-sm font-semibold transition-colors ${
+            isPublished ? "text-emerald-700" : "text-slate-600"
+          }`}
         >
-          <MdDragIndicator size={15} />
+          {isPublished ? "Published" : "Hidden"}
+        </span>
 
-          <span className="hidden sm:inline">
-            Drag image to change order
-          </span>
+        <span className="hidden sm:block text-[10px] text-slate-400 font-medium">
+          {isPublished ? "Visible to visitors" : "Not visible to visitors"}
+        </span>
+      </span>
+    </button>
 
-          <span className="sm:hidden">
-            Hold & drag to reorder
-          </span>
-        </div>
+    {/* DELETE BUTTON */}
+    <button
+      type="button"
+      onPointerDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        remove(img._id);
+      }}
+      className="
+        group flex h-10 w-10 shrink-0 items-center justify-center
+        rounded-xl border border-red-100
+        bg-red-50 text-red-500
+        transition-all duration-200
+        hover:border-red-500 hover:bg-red-500 hover:text-white
+        active:scale-95
+        focus:outline-none focus-visible:ring-2
+        focus-visible:ring-red-400 focus-visible:ring-offset-2
+      "
+      title="Delete image"
+      aria-label="Delete image"
+    >
+      <FaTrash
+        size={14}
+        className="transition-transform duration-200 group-hover:scale-110"
+      />
+    </button>
+  </div>
 
-      </div>
+  {/* DRAG HELP */}
+  <div className="
+    mt-4 flex items-center gap-2
+    border-t border-slate-100 pt-3
+    text-[10px] sm:text-xs font-medium text-slate-400
+  ">
+    <MdDragIndicator size={16} className="shrink-0" />
+
+    <span className="hidden sm:inline">
+      Drag image to change display order
+    </span>
+
+    <span className="sm:hidden">
+      Hold & drag to reorder
+    </span>
+  </div>
+</div>
+
 
     </div>
   );

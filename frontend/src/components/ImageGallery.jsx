@@ -66,7 +66,7 @@ const ImageGallery = ({ photos = [] }) => {
   };
 
   return (
-    <section className="w-full">
+    <section className="w-full mt-50">
       {/* Main Image */}
    <div className="relative h-[400px] md:h-[700px] overflow-hidden rounded-xl shadow-lg bg-gray-100">
   <img
