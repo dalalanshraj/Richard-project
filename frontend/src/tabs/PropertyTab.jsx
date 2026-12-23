@@ -83,14 +83,14 @@ export default function PropertyTab({
           Property Name
         </label>
         <input
-          maxLength={44}
+          maxLength={60}
           className="w-full rounded-lg border border-gray-300 px-4 py-2
                      focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           placeholder="Enter property name"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
         />
-        <p className="text-xs text-gray-400 mt-1">Max 44 characters</p>
+        <p className="text-xs text-gray-400 mt-1">Max 60 characters</p>
       </div>
 
       {/* CATEGORY & TYPE */}
