@@ -1,0 +1,8 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /results
+
+Sitemap: https://harmonyvacationproperties.com/sitemap.xml
