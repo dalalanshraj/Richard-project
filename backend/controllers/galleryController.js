@@ -77,3 +77,92 @@ export const uploadImage = async (req, res) => {
     });
   }
 };
+
+
+// GET ALL
+export const getAllImages = async (req, res) => {
+  const data = await Gallery.find().sort({
+    order: 1,
+  });
+
+  res.json(data);
+};
+
+// GET PUBLISHED (frontend use)
+export const getPublishedImages = async (req, res) => {
+  const data = await Gallery.find({
+    status: "published",
+  }).sort({
+    order: 1,
+  });
+
+  res.json(data);
+};
+
+// TOGGLE
+export const toggleStatus = async (req, res) => {
+  const item = await Gallery.findById(req.params.id);
+
+  item.status = item.status === "published" ? "draft" : "published";
+
+  await item.save();
+
+  res.json(item);
+};
+
+// DELETE
+export const deleteImage = async (req, res) => {
+  try {
+    const item = await Gallery.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({
+        error: "Not found",
+      });
+    }
+
+    const filename = item.image.split("/").pop();
+
+    const filePath = path.join(process.cwd(), "gallery-uploads", filename);
+
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+
+    await Gallery.findByIdAndDelete(req.params.id);
+
+    res.json({
+      success: true,
+    });
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      error: "Delete failed",
+    });
+  }
+};
+
+export const reorderGallery = async (req, res) => {
+  try {
+    const updates = req.body.images;
+
+    for (const item of updates) {
+      await Gallery.findByIdAndUpdate(item._id, {
+        order: item.order,
+      });
+    }
+
+    const updated = await Gallery.find().sort({
+      order: 1,
+    });
+
+    res.json(updated);
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      error: "Reorder failed",
+    });
+  }
+};
