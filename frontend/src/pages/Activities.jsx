@@ -9,50 +9,52 @@ const ActivitiesPage = () => {
   const [selectedActivity, setSelectedActivity] = useState(null);
 
 
+
 const activities = [
   {
     id: 1,
-    title: "Elizabethtown Nature Park",
-    imageSrc: "/activities/elizabethtown-nature-park.png",
+    title: "BeachFlight Aviation",
+    imageSrc: "/activities/beachflight-aviation.webp",
     description:
-      "Enjoy the natural beauty of Elizabethtown Nature Park, a 104-acre outdoor destination featuring scenic walking trails, open green spaces, and beautiful memorials. It's a peaceful place to walk, explore, and spend time surrounded by nature.",
+      "Experience the beautiful Alabama Gulf Coast from above with BeachFlight Aviation. Enjoy an unforgettable gyroplane flight with stunning aerial views of the beaches, coastline, and surrounding waters. It's a unique adventure for anyone looking to see the Gulf Coast from a different perspective.",
   },
   {
     id: 2,
-    title: "Freeman Lake Park",
-    imageSrc: "/activities/freeman-lake.png",
+    title: "Alabama Gulf Coast Zoo",
+    imageSrc: "/activities/alabama-gulf-coast-zoo.webp",
     description:
-      "Freeman Lake Park is a wonderful destination for outdoor recreation and family time. Enjoy scenic walking trails, fishing, kayaking, paddle boats, picnicking, and beautiful lakeside views.",
+      "Spend a memorable day exploring Alabama Gulf Coast Zoo in Gulf Shores. Discover a variety of fascinating animals, enjoy family-friendly exhibits, and experience exciting animal encounters. It's a wonderful attraction for families and wildlife lovers.",
   },
   {
     id: 3,
-    title: "Hardin County History Museum",
-    imageSrc: "/activities/hardin-history-museum.png",
+    title: "Condor Sailing Adventures",
+    imageSrc: "/activities/condor-sailing.webp",
     description:
-      "Discover the rich history of Hardin County through fascinating exhibits, historical artifacts, and stories from the region's past. A great stop for visitors interested in local culture and heritage.",
+      "Enjoy a relaxing sailing experience with Condor Sailing Adventures at Pensacola Beach. Cruise along beautiful coastal waters, take in scenic waterfront views, and enjoy the peaceful atmosphere of sailing on the Gulf Coast. Keep an eye out for dolphins along the way.",
   },
   {
     id: 4,
-    title: "Brown-Pusey House",
-    imageSrc: "/activities/brown-pusey-house.png",
+    title: "A.C. Read Golf Course",
+    imageSrc: "/activities/ac-read-golf-course.webp",
     description:
-      "Step into Elizabethtown's history at the historic Brown-Pusey House, an 1825 Georgian mansion featuring historical exhibits, original furnishings, a genealogy library, and beautiful gardens.",
+      "Enjoy a memorable golf experience at A.C. Read Golf Course in Pensacola. Featuring scenic surroundings, multiple golf course layouts, and beautiful waterfront views, it's a great destination for golf enthusiasts. Please check military installation access requirements before visiting.",
   },
   {
     id: 5,
-    title: "Swope's Cars of Yesteryear Museum",
-    imageSrc: "/activities/swopes-car-museum.png",
+    title: "Littleheads Kayak Rentals",
+    imageSrc: "/activities/littleheads-kayak.webp",
     description:
-      "Explore a fascinating collection of vintage and antique automobiles at Swope's Cars of Yesteryear Museum. Discover classic vehicles from different eras and enjoy a memorable experience for automobile enthusiasts.",
+      "Explore the natural beauty of the Pensacola and Perdido Key waterways with Littleheads Kayak Rentals. Enjoy kayaking or paddleboarding through peaceful waters, discover beautiful coastal scenery, and experience a fun outdoor adventure for beginners and experienced paddlers.",
   },
   {
     id: 6,
-    title: "Malibu Jack's",
-    imageSrc: "/activities/malibu-jacks.png",
+    title: "Big Lagoon State Park",
+    imageSrc: "/activities/big-lagoon-state-park.webp",
     description:
-      "Make family memories at Malibu Jack's, an indoor entertainment destination featuring exciting attractions such as go-karts, miniature golf, laser tag, arcade games, and more.",
+      "Discover the natural beauty of Big Lagoon State Park in Pensacola. Enjoy scenic nature trails, kayaking, fishing, wildlife watching, and beautiful views of the surrounding coastal landscape. Climb the observation tower for a wonderful view of the lagoon and nearby wetlands.",
   },
 ];
+
 
 
   return (
